@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizador de rutinas de entrenamiento de GYM</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <img src="Img/Logotipo.png" alt="Anifit" class="logo">
+        <button id="btnEntrar" class="btn1">ENTRAR</button>
+        <button id="btnCerrar" class="btn1" style="display: none;">CERRAR</button>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="textoHero">
+            <h1>Se el protagonista de un anime mientras consigues tus metas</h1>
+            <p class="remarcar">Registra tu progreso y avances de entrenamiento en Anifit</p>
+            <button id="btnHero" class="btn2">Entrar</button>
+        </div>
+    </section>
+
+    <section id="ingresar" class="pantalla" style="display: none;">
+        <div id="login" class="tarjeta">
+            <h2>Ingresar a Aanifit</h2>
+
+            <label for="loginEmail">Ingresa tu Email</label>
+            <input id="loginEmail" type="email" placeholder="Mail">
+            <label for="loginContraseña">Ingresa tu Contraseña</label>
+            <input id="loginContraseña" type="password" placeholder="Tu clave">
+
+            <button id="btnIngresar" class="btn">INICIAR SESION</button>
+            <p>¿Aun no tenes cuenta?<button id="btnRegistro" class="link"> Crear una cuenta</button> </p>
+        </div>
+
+        <div id="registrarse" class="tarjeta" style="display: none;">
+            <h2>Registrate en AniFit</h2>
+
+            <label for="registrarNombre">Usuario</label>
+            <input id="registrarNombre" type="text" placeholder="Nombre">
+            <label for="registrarEmail">Email</label>
+            <input id="registrarEmail" type="email" placeholder="Mail">
+            <label for="registrarContraseña">Contraseña</label>
+            <input id="registrarContraseña" type="password" placeholder="Minimo 6 caracteres">
+
+            <button id="btnRegistrarse" class="btn">Crear Cuenta</button>
+            <p>¿Ya tienes cuenta?<button id="btnVolverLogin" class="link">Iniciar sesion</button></p>
+        </div>
+
+        <p id="mensajeAceso" class="mensaje"></p>
+    </section>
+
+    <section id="app" class="pantalla" style="display: none;">
+        <div class="tarjeta">
+            <h2>Bienvenido, <span id="nombreUsuario"></span></h2>
+            <h3>Tus creaciones, progreso y logros</h3>
+
+            <div class="statsUsuario">
+                <div class="statsUsuario">
+                    <span class="Etiqueta">Cantidad de Rutinas</span>
+                    <span id="statsRutinas" class="valor">0</span>
+                </div>
+                <div class="statsUsuario">
+                    <span class="Etiqueta">Cantidad de Ejercicios</span>
+                    <span id="statsEjercicios" class="valor">0</span>
+                </div>
+                <div class="statsUsuario">
+                    <span class="Etiqueta">Dias de entrenamiento</span>
+                    <span id="statsDias" class="valor">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="tarjeta">
+            <h2>Rutinas</h2>
+
+            <div id="listaDeRutinas"></div>
+
+            <h3>Nueva Rutina</h3>
+
+            <input id="nombreRutina" type="text" placeholder="Nombre de la Rutina que se hace">
+            <select id="diaRutina">
+                <option value="lunes">Lunes</option>
+                <option value="martes">Martes</option>
+                <option value="miercoles">Miercoles</option>
+                <option value="jueves">Jueves</option>
+                <option value="viernes">Viernes</option>
+                <option value="sabado">Sabado</option>
+                <option value="domingo">Domingo</option>
+            </select>
+            <button id="btnCrearRutina" class="btn">CREA TU RUTINA</button>
+        </div>
+
+        <p id="mensajeApp" class="mensaje"></p>
+
+        <div id="descripcionRutina" class="tarjeta" style="display: none;">
+            <h2 id="titulo"></h2>
+            <div id="listaDeEjercicios"></div>
+
+            <h3>Agrega tus ejercicios</h3>
+            <input id="nombreEjercicio" type="text" placeholder="Agrega el nombre del ejercicio Ej: Press de banca">
+            <input id="seriesEjercicio" type="number" placeholder="Agrega la cantidad de series del ejercicio Ej: 3">
+            <input id="repeticionesEjercicio" type="number" placeholder="Agrega la cantidad de repeticiones de la serie Ej: 3">
+            <input id="pesoEjercicio" type="number" placeholder="Agrega el peso en kg usado en el ejercicio. Ej: 40">
+            <button id="btnAgregarEjercicio" class="btn">Agregar Ejercicio</button>
+
+            <button id="btnCerrarDescripcion" class="btn1">Volver</button>
+        </div>
+    </section>
+    
+    <script src="main.js"></script>
+</body>
+</html>

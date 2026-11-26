@@ -1,0 +1,482 @@
+/* =========================================================
+   ANIFIT - styles.css
+   Estilo: oscuro + violeta neón, inspirado en el prototipo
+   ========================================================= */
+
+/* ---------- Tipografías (Google Fonts) ---------- */
+/* Michroma: la letra ancha de los títulos. Montserrat: el texto común */
+@import url("https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;600;700&display=swap");
+
+/* ---------- Variables: los colores y medidas de toda la app ---------- */
+:root {
+    --violeta: #7b2ff7;
+    --violeta-oscuro: #5b1fc4;
+    --violeta-claro: #b9a3ff;
+    --lila-texto: #c9b8ff;
+    --fondo: #0d0a1c;
+    --header: #100d1f;
+    --tarjeta: rgba(12, 11, 20, 0.92);
+    --input: #15131f;
+    --borde: rgba(255, 255, 255, 0.55);
+    --borde-suave: rgba(255, 255, 255, 0.25);
+    --rojo: #ff5c7a;
+    --blanco: #ffffff;
+    --radio: 10px;
+    --brillo: 0 0 18px rgba(123, 47, 247, 0.65);
+    --fuente-titulo: "Michroma", sans-serif;
+    --fuente-texto: "Montserrat", sans-serif;
+}
+
+/* ---------- Reset básico ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente-texto);
+    color: var(--blanco);
+    min-height: 100vh;
+
+    /* Fondo: un degradé violeta oscuro ENCIMA de tu imagen de anime.
+       Cambiá "Img/fondo.png" por el nombre real de tu imagen. */
+    background:
+        linear-gradient(90deg, rgba(13, 10, 28, 0.85) 0%, rgba(40, 14, 80, 0.45) 55%, rgba(13, 10, 28, 0.6) 100%),
+        url("Img/fondo.png") center / cover no-repeat fixed,
+        var(--fondo);
+}
+
+/* ---------- HEADER ---------- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 32px;
+    background-color: var(--header);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid rgba(123, 47, 247, 0.25);
+}
+
+.logo {
+    height: 34px;
+}
+
+/* ---------- BOTONES ---------- */
+
+/* btn1: los botones chiquitos (ENTRAR / CERRAR del header, Volver) */
+.btn1 {
+    font-family: var(--fuente-titulo);
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    color: var(--blanco);
+    background-color: var(--violeta);
+    border: none;
+    border-radius: 4px;
+    padding: 7px 22px;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn1:hover {
+    background-color: var(--violeta-oscuro);
+    box-shadow: var(--brillo);
+}
+
+/* btn2: el botón grande del hero */
+.btn2 {
+    font-family: var(--fuente-titulo);
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blanco);
+    background-color: var(--violeta);
+    border: none;
+    border-radius: 6px;
+    padding: 18px 64px;
+    margin-top: 48px;
+    cursor: pointer;
+    box-shadow: var(--brillo);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn2:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(123, 47, 247, 0.9);
+}
+
+/* btn: los botones de acción (Iniciar sesión, Crear cuenta, Crear rutina...) */
+.btn {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    margin: 18px auto 0;
+    font-family: var(--fuente-titulo);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--blanco);
+    background-color: var(--violeta);
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+    background-color: var(--violeta-oscuro);
+    box-shadow: var(--brillo);
+}
+
+/* link: botones que se ven como texto ("Crear una cuenta", "Iniciar sesión") */
+.link {
+    background: none;
+    border: none;
+    color: var(--blanco);
+    font-family: var(--fuente-texto);
+    font-weight: 700;
+    font-size: inherit;
+    text-transform: uppercase;
+    margin-left: 6px;
+    cursor: pointer;
+}
+
+.link:hover {
+    color: var(--violeta-claro);
+    text-decoration: underline;
+}
+
+/* ---------- HERO (pantalla de inicio) ---------- */
+.hero {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    align-items: center;
+    padding: 0 6%;
+}
+
+.textoHero {
+    max-width: 620px;
+}
+
+.textoHero h1 {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.remarcar {
+    font-family: var(--fuente-titulo);
+    font-size: clamp(1.2rem, 2.4vw, 2rem);
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: var(--lila-texto);
+    margin-top: 6px;
+}
+
+/* ---------- PANTALLAS (ingresar y app) ---------- */
+.pantalla {
+    min-height: calc(100vh - 60px);
+    padding: 40px 6%;
+}
+
+/* ---------- TARJETAS (base para todas) ---------- */
+.tarjeta {
+    background-color: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    padding: 24px;
+}
+
+.tarjeta h2 {
+    font-family: var(--fuente-titulo);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.tarjeta h3 {
+    font-family: var(--fuente-titulo);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--lila-texto);
+    margin: 20px 0 12px;
+}
+
+/* ---------- LOGIN Y REGISTRO ---------- */
+/* Tarjeta transparente con borde fino, tipo "vidrio" */
+#ingresar .tarjeta {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 32px 40px 28px;
+    text-align: center;
+    background-color: rgba(20, 8, 45, 0.3);
+    border: 1px solid var(--borde);
+    backdrop-filter: blur(4px);
+}
+
+#ingresar .tarjeta h2 {
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    text-shadow: 0 0 12px rgba(123, 47, 247, 0.8);
+}
+
+#ingresar label {
+    display: block;
+    max-width: 300px;
+    margin: 14px auto 6px;
+    text-align: left;
+    font-family: var(--fuente-titulo);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#ingresar p {
+    margin-top: 18px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+/* ---------- INPUTS Y SELECT ---------- */
+input,
+select {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    padding: 10px 14px;
+    font-family: var(--fuente-texto);
+    font-size: 0.85rem;
+    color: var(--blanco);
+    background-color: var(--input);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--violeta);
+    box-shadow: var(--brillo);
+}
+
+select {
+    cursor: pointer;
+}
+
+/* ---------- MENSAJES (errores / avisos) ---------- */
+.mensaje {
+    text-align: center;
+    color: var(--violeta-claro);
+    font-weight: 600;
+    margin-top: 16px;
+    min-height: 1.2em;
+}
+
+/* ---------- PANTALLA PRINCIPAL (app) ---------- */
+/* Las dos primeras tarjetas van una al lado de la otra,
+   como en el prototipo (progreso a la izquierda, rutinas a la derecha) */
+#app > .tarjeta {
+    display: inline-block;
+    vertical-align: top;
+    width: calc(50% - 20px);
+    margin-bottom: 24px;
+}
+
+#app > .tarjeta:first-child {
+    margin-right: 24px;
+}
+
+/* El panel de la rutina abierta ocupa todo el ancho */
+#app > #descripcionRutina {
+    width: 100%;
+    margin-right: 0;
+}
+
+/* Inputs dentro de la app: alineados a la izquierda y más anchos */
+#app input,
+#app select {
+    max-width: 100%;
+    margin: 0 0 10px;
+}
+
+#app .btn {
+    margin: 12px 0 0;
+}
+
+/* ---------- STATS (Tu progreso y logros) ---------- */
+/* El div de afuera: acomoda los 3 datos en fila */
+.statsUsuario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* Los 3 divs de adentro: cada dato en columna */
+.statsUsuario .statsUsuario {
+    flex-direction: column;
+    gap: 4px;
+    flex: 1 1 120px;
+    padding: 14px;
+    background-color: rgba(123, 47, 247, 0.08);
+    border: 1px solid var(--borde-suave);
+    border-radius: 8px;
+}
+
+.Etiqueta {
+    font-family: var(--fuente-titulo);
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--lila-texto);
+}
+
+.valor {
+    font-family: var(--fuente-titulo);
+    font-size: 1.6rem;
+}
+
+/* ---------- LISTA DE RUTINAS (las tarjetas que crea tu JS) ---------- */
+#listaDeRutinas {
+    display: grid;
+    gap: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+}
+
+.tarjetaRutina {
+    background-color: var(--input);
+    border: 1px solid var(--borde-suave);
+    border-radius: 8px;
+    padding: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.tarjetaRutina:hover {
+    border-color: var(--violeta);
+    box-shadow: var(--brillo);
+}
+
+.tarjetaRutina h3 {
+    margin: 0 0 4px;
+    color: var(--blanco);
+    font-size: 0.85rem;
+}
+
+.tarjetaRutina p {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 12px;
+}
+
+/* Botones ABRIR / BORRAR / SACAR que crea el JS */
+.tarjetaRutina button,
+.filaEjercicio button {
+    font-family: var(--fuente-titulo);
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    color: var(--blanco);
+    background-color: var(--violeta);
+    border: 1px solid var(--violeta);
+    border-radius: 5px;
+    padding: 8px 16px;
+    margin-right: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.tarjetaRutina button:hover {
+    background-color: var(--violeta-oscuro);
+    box-shadow: var(--brillo);
+}
+
+/* BORRAR (el último botón de la tarjeta) y SACAR: borde rojo, para que se note que borra */
+.tarjetaRutina button:last-of-type,
+.filaEjercicio button {
+    background-color: transparent;
+    border-color: var(--rojo);
+    color: var(--rojo);
+}
+
+.tarjetaRutina button:last-of-type:hover,
+.filaEjercicio button:hover {
+    background-color: var(--rojo);
+    color: var(--blanco);
+    box-shadow: none;
+}
+
+/* ---------- EJERCICIOS (panel de la rutina abierta) ---------- */
+#descripcionRutina h2 {
+    color: var(--violeta-claro);
+}
+
+#listaDeEjercicios {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+}
+
+.filaEjercicio {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background-color: var(--input);
+    border-left: 3px solid var(--violeta);
+    border-radius: 6px;
+}
+
+.filaEjercicio p {
+    font-size: 0.85rem;
+    color: var(--blanco);
+}
+
+.filaEjercicio button {
+    margin-right: 0;
+}
+
+#btnCerrarDescripcion {
+    margin-top: 18px;
+}
+
+/* ---------- RESPONSIVE (celular / pantallas chicas) ---------- */
+@media (max-width: 800px) {
+    .header {
+        padding: 12px 18px;
+    }
+
+    #app > .tarjeta {
+        display: block;
+        width: 100%;
+    }
+
+    #app > .tarjeta:first-child {
+        margin-right: 0;
+    }
+
+    #ingresar .tarjeta {
+        padding: 24px 18px;
+    }
+
+    .btn2 {
+        padding: 16px 40px;
+    }
+}
