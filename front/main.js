@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:3000"
+const BASE_URL = "https://anifit-7i78.onrender.com"0"
 
 function guardarToken(token) {
     localStorage.setItem("token", token)
