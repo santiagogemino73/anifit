@@ -43,7 +43,7 @@ body {
        Cambiá "Img/fondo.png" por el nombre real de tu imagen. */
     background:
         linear-gradient(90deg, rgba(13, 10, 28, 0.85) 0%, rgba(40, 14, 80, 0.45) 55%, rgba(13, 10, 28, 0.6) 100%),
-        url("Img/fondo.png") center / cover no-repeat fixed,
+        url("Img/fondo.png") right center / auto 180% no-repeat fixed,
         var(--fondo);
 }
 
@@ -61,7 +61,7 @@ body {
 }
 
 .logo {
-    height: 34px;
+    height: 74px;
 }
 
 /* ---------- BOTONES ---------- */
@@ -88,14 +88,14 @@ body {
 /* btn2: el botón grande del hero */
 .btn2 {
     font-family: var(--fuente-titulo);
-    font-size: 1rem;
-    letter-spacing: 2px;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
     text-transform: uppercase;
     color: var(--blanco);
     background-color: var(--violeta);
     border: none;
-    border-radius: 6px;
-    padding: 18px 64px;
+    border-radius: 8px;
+    padding: 26px 96px;
     margin-top: 48px;
     cursor: pointer;
     box-shadow: var(--brillo);
@@ -153,8 +153,8 @@ body {
 .hero {
     min-height: calc(100vh - 60px);
     display: flex;
-    align-items: center;
-    padding: 0 6%;
+    align-items: flex-start;
+    padding: 16vh 6% 0;
 }
 
 .textoHero {
@@ -477,6 +477,11 @@ select {
     }
 
     .btn2 {
-        padding: 16px 40px;
+        font-size: 1.1rem;
+        padding: 20px 56px;
+    }
+
+    .hero {
+        padding-top: 10vh;
     }
 }
